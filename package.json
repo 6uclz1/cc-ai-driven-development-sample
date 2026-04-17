@@ -1,0 +1,33 @@
+{
+  "name": "cc-ai-driven-development-sample",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Claude Code beginners tutorial project with a hardened devcontainer harness.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "cli": "tsx src/cli.ts",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run tests/app",
+    "test:watch": "vitest",
+    "test:exercise:1": "vitest run exercises/exercise-1-bugfix/tests",
+    "test:exercise:2": "vitest run exercises/exercise-2-feature/tests",
+    "test:exercise:3": "vitest run exercises/exercise-3-refactor/tests",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run lint && npm run typecheck && npm run test",
+    "verify:harness": "bash .devcontainer/verify-harness.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.38.0",
+    "@types/node": "^24.6.0",
+    "eslint": "^9.38.0",
+    "globals": "^16.4.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.1",
+    "vitest": "^3.2.4"
+  }
+}
+

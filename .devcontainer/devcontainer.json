@@ -1,0 +1,35 @@
+{
+  "name": "claude-code-beginners-harness",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "claude",
+  "runArgs": [
+    "--cap-add=NET_ADMIN",
+    "--cap-add=NET_RAW"
+  ],
+  "mounts": [
+    "source=claude-code-home,target=/home/claude/.claude,type=volume",
+    "source=claude-code-npm-cache,target=/home/claude/.npm,type=volume",
+    "source=claude-code-node-modules,target=/workspaces/cc-ai-driven-development-sample/node_modules,type=volume"
+  ],
+  "containerEnv": {
+    "NPM_CONFIG_UPDATE_NOTIFIER": "false",
+    "CLAUDE_CONFIG_DIR": "/home/claude/.claude"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "vitest.explorer",
+        "ms-vscode.vscode-typescript-next"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "editor.formatOnSave": false
+      }
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postStartCommand": "sudo bash .devcontainer/post-start.sh"
+}
